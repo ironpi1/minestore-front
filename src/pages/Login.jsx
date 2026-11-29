@@ -48,10 +48,8 @@ function Login() {
       }
 
       const role = getRole(data);
-      login({ token, role });
-      const destination = isAdminRole(role)
-        ? location.state?.from?.pathname || '/'
-        : '/';
+      login({ token, role, userId: data.id_usuario });
+      const destination = location.state?.from?.pathname || (isAdminRole(role) ? '/admin' : '/');
       navigate(destination);
     } catch (error) {
       setErrorMessage(getApiErrorMessage(

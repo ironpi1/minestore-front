@@ -26,6 +26,7 @@ export function saveAuth(session) {
   const savedSession = {
     token: session.token,
     role: session.role ?? null,
+    userId: session.userId ?? null,
   };
   localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(savedSession));
   return savedSession;

@@ -1,26 +1,28 @@
-import axios from 'axios';
+import api from './api';
+import { SALES_ENDPOINT } from './endpoints';
 
-const ORDERS_API_URL = import.meta.env.VITE_ORDERS_API_URL;
 const ORDERS_STORAGE_KEY = 'mine_orders';
 export const ORDERS_UPDATED_EVENT = 'mine-orders-updated';
 
-export async function createOrder(order) {
-  if (ORDERS_API_URL) {
-    const { data } = await axios.post(ORDERS_API_URL, order);
-    return data;
-  }
+export async function createOrder({ userId, tipoId, metodoPagoId, metodoEnvioId, items, total }) {
+  const detalles = items.map((item) => ({
+    cantidad: item.cantidad,
+    precioUnitario: item.precioUnitario,
+    subtotal: item.cantidad * item.precioUnitario,
+    producto: { id_producto: item.productId },
+  }));
 
-  await new Promise((resolve) => setTimeout(resolve, 600));
+  const { data } = await api.post(SALES_ENDPOINT, {
+    totalVenta: total,
+    usuario: { id_usuario: userId },
+    tipo: { id_tipo: Number(tipoId) },
+    metodoPago: { id_metodo_pago: Number(metodoPagoId) },
+    metodoEnvio: { id_metodo_envio: Number(metodoEnvioId) },
+    detalles,
+  });
 
-  const savedOrder = {
-    ...order,
-    id: `MS-${Date.now().toString(36).toUpperCase()}`,
-    status: 'pagada',
-    createdAt: new Date().toISOString(),
-  };
-
-  const history = getOrders();
-  localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify([savedOrder, ...history]));
+  const savedOrder = { id: data.id_venta, items, total, createdAt: new Date().toISOString() };
+  localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify([savedOrder, ...getOrders()]));
   window.dispatchEvent(new Event(ORDERS_UPDATED_EVENT));
 
   return savedOrder;

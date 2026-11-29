@@ -23,14 +23,21 @@ function App() {
         <Route
           path="/admin"
           element={(
-            <ProtectedRoute>
+            <ProtectedRoute adminOnly>
               <Admin />
             </ProtectedRoute>
           )}
         />
         <Route path="/register" element={<Register />} />
         <Route path="/login" element={<Login />} />
-        <Route path="/checkout" element={<Checkout />} />
+        <Route
+          path="/checkout"
+          element={(
+            <ProtectedRoute>
+              <Checkout />
+            </ProtectedRoute>
+          )}
+        />
       </Routes>
       <CartDrawer />
     </>
