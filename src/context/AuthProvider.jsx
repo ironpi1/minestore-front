@@ -18,6 +18,7 @@ export function AuthProvider({ children }) {
   const value = useMemo(() => ({
     token: session?.token ?? null,
     role: session?.role ?? null,
+    userId: session?.userId ?? null,
     isAuthenticated: Boolean(session?.token),
     login,
     logout,

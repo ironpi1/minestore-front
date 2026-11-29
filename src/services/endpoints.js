@@ -5,3 +5,7 @@ export const COMUNAS_ENDPOINT = '/api/v1/comunas';
 export const PRODUCTS_ENDPOINT = '/api/v1/productos';
 export const CATEGORIES_ENDPOINT = '/api/v1/categorias';
 export const IMAGES_ENDPOINT = '/api/v1/imagenes';
+export const SALES_ENDPOINT = '/api/v1/ventas';
+export const SALE_TYPES_ENDPOINT = '/api/v1/tipos';
+export const PAYMENT_METHODS_ENDPOINT = '/api/v1/metodos-pago';
+export const SHIPPING_METHODS_ENDPOINT = '/api/v1/metodos-envio';
