@@ -2,7 +2,7 @@
 
 MineStore es una tienda de Minecraft donde se compra con la moneda emblemática del juego: la **esmeralda**. Este repositorio contiene el frontend (React + Vite), que consume la API REST del backend.
 
-- **Sitio desplegado (Vercel):** `<URL de Vercel>`
+- **Sitio desplegado (Vercel):** https://minestore-front.vercel.app/
 - **API desplegada (Render):** https://minestore-back.onrender.com
 - **Documentación de la API (Swagger):** https://minestore-back.onrender.com/swagger-ui/index.html
 - **Repositorio del backend:** https://github.com/hector-941D/minestore-back
@@ -105,9 +105,9 @@ src/
 
 | Rol | Correo | Contraseña |
 |---|---|---|
-| Administrador | `<correo>` | `<contraseña>` |
-| Vendedor | `<correo>` | `<contraseña>` |
-| Cliente | `<correo>` | `<contraseña>` |
+| Administrador | `admin@minemine.cl` | `password123` |
+| Vendedor | `vendedor@minemine.cl` | `vendedor123` |
+| Cliente | `cliente@minemine.cl` | `<cliente123` |
 
 ## Despliegue
 
