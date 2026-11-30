@@ -1,3 +1,5 @@
+import { isTokenExpired } from './jwt';
+
 const AUTH_STORAGE_KEY = 'mine_auth';
 
 export function getStoredAuth() {
@@ -7,6 +9,10 @@ export function getStoredAuth() {
   try {
     const session = JSON.parse(storedAuth);
     if (session && typeof session.token === 'string' && session.token) {
+      if (isTokenExpired(session.token)) {
+        localStorage.removeItem(AUTH_STORAGE_KEY);
+        return null;
+      }
       return session;
     }
   } catch {

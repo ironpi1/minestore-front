@@ -14,7 +14,16 @@
 }
 
 .navbar .navbar-brand {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
 	font-size: 18px;
+}
+
+.navbar-brand-logo {
+	width: 32px;
+	height: 32px;
+	object-fit: contain;
 }
 
 .navbar .navbar-nav .nav-link {

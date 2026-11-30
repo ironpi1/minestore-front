@@ -11,20 +11,28 @@ function NavBar() {
   return (
     <Navbar bg="dark" variant="dark" expand="lg">
       <Container>
-        <Navbar.Brand href="/">MineShop</Navbar.Brand>
+        <Navbar.Brand as={Link} to="/">
+          <img
+            src="/images/grass-block.webp"
+            alt=""
+            aria-hidden="true"
+            className="navbar-brand-logo"
+          />
+          MineStore
+        </Navbar.Brand>
         <Navbar.Toggle aria-controls="basic-navbar-nav" />
         <Navbar.Collapse id="basic-navbar-nav">
           <Nav className="me-auto">
-            <Nav.Link href="/">Inicio</Nav.Link>
-            <Nav.Link href="/products">Productos</Nav.Link>
-            <Nav.Link href="/contact">Contacto</Nav.Link>
+            <Nav.Link as={Link} to="/">Inicio</Nav.Link>
+            <Nav.Link as={Link} to="/products">Productos</Nav.Link>
+            <Nav.Link as={Link} to="/contact">Contacto</Nav.Link>
             {isAdminRole(role) && (
               <Nav.Link as={Link} to="/admin">Administración</Nav.Link>
             )}
             {hasAnyRole(role, ['ADMIN', 'VENDEDOR']) && (
               <Nav.Link as={Link} to="/ventas">Ventas</Nav.Link>
             )}
-            {!isAuthenticated && <Nav.Link href="/register">Registro</Nav.Link>}
+            {!isAuthenticated && <Nav.Link as={Link} to="/register">Registro</Nav.Link>}
           </Nav>
           <Nav>
             {isAuthenticated ? (
