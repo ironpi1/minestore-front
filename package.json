@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
+    "test": "karma start karma.conf.cjs --single-run",
     "preview": "vite preview"
   },
   "dependencies": {

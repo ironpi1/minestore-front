@@ -24,7 +24,7 @@ function NavBar() {
             {hasAnyRole(role, ['ADMIN', 'VENDEDOR']) && (
               <Nav.Link as={Link} to="/ventas">Ventas</Nav.Link>
             )}
-            <Nav.Link href="/register">Registro</Nav.Link>
+            {!isAuthenticated && <Nav.Link href="/register">Registro</Nav.Link>}
           </Nav>
           <Nav>
             {isAuthenticated ? (
