@@ -7,7 +7,7 @@ import { useAuth } from '../hooks/useAuth';
 import api from '../services/api';
 import { AUTH_LOGIN_ENDPOINT } from '../services/endpoints';
 import { getApiErrorMessage } from '../utils/errors';
-import { isAdminRole } from '../utils/roles';
+import { isAdminRole, isSellerRole } from '../utils/roles';
 
 function getRole(data) {
   const role = data.rol ?? data.role;
@@ -49,7 +49,8 @@ function Login() {
 
       const role = getRole(data);
       login({ token, role, userId: data.id_usuario });
-      const destination = location.state?.from?.pathname || (isAdminRole(role) ? '/admin' : '/');
+      const destination = location.state?.from?.pathname
+        || (isAdminRole(role) ? '/admin' : isSellerRole(role) ? '/ventas' : '/');
       navigate(destination);
     } catch (error) {
       setErrorMessage(getApiErrorMessage(

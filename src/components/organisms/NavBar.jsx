@@ -2,7 +2,7 @@ import { Navbar, Nav, Container } from 'react-bootstrap';
 import { Link } from 'react-router-dom';
 import { useCart } from '../../hooks/useCart';
 import { useAuth } from '../../hooks/useAuth';
-import { isAdminRole } from '../../utils/roles';
+import { hasAnyRole, isAdminRole } from '../../utils/roles';
 
 function NavBar() {
   const { totalItems, openCart } = useCart();
@@ -20,6 +20,9 @@ function NavBar() {
             <Nav.Link href="/contact">Contacto</Nav.Link>
             {isAdminRole(role) && (
               <Nav.Link as={Link} to="/admin">Administración</Nav.Link>
+            )}
+            {hasAnyRole(role, ['ADMIN', 'VENDEDOR']) && (
+              <Nav.Link as={Link} to="/ventas">Ventas</Nav.Link>
             )}
             <Nav.Link href="/register">Registro</Nav.Link>
           </Nav>

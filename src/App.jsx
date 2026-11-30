@@ -9,6 +9,7 @@ import Register from './pages/Register'
 import Checkout from './pages/Checkout'
 import CartDrawer from './components/organisms/CartDrawer'
 import Login from './pages/Login'
+import Ventas from './pages/Ventas'
 import ProtectedRoute from './routes/ProtectedRoute'
 
 function App() {
@@ -25,6 +26,14 @@ function App() {
           element={(
             <ProtectedRoute adminOnly>
               <Admin />
+            </ProtectedRoute>
+          )}
+        />
+        <Route
+          path="/ventas"
+          element={(
+            <ProtectedRoute allowedRoles={['ADMIN', 'VENDEDOR']}>
+              <Ventas />
             </ProtectedRoute>
           )}
         />

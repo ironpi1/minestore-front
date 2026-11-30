@@ -1,8 +1,8 @@
 import { Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
-import { isAdminRole } from '../utils/roles';
+import { hasAnyRole, isAdminRole } from '../utils/roles';
 
-function ProtectedRoute({ children, adminOnly = false }) {
+function ProtectedRoute({ children, adminOnly = false, allowedRoles }) {
   const { isAuthenticated, role } = useAuth();
   const location = useLocation();
 
@@ -11,6 +11,9 @@ function ProtectedRoute({ children, adminOnly = false }) {
   }
 
   if (adminOnly && !isAdminRole(role)) {
+    return <Navigate to="/" replace />;
+  }
+  if (allowedRoles && !hasAnyRole(role, allowedRoles)) {
     return <Navigate to="/" replace />;
   }
 
