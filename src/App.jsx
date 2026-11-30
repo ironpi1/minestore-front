@@ -10,6 +10,7 @@ import Checkout from './pages/Checkout'
 import CartDrawer from './components/organisms/CartDrawer'
 import Login from './pages/Login'
 import Ventas from './pages/Ventas'
+import NotFound from './pages/NotFound'
 import ProtectedRoute from './routes/ProtectedRoute'
 
 function App() {
@@ -47,6 +48,7 @@ function App() {
             </ProtectedRoute>
           )}
         />
+        <Route path="*" element={<NotFound />} />
       </Routes>
       <CartDrawer />
     </>

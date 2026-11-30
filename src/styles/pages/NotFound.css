@@ -1,0 +1,30 @@
+.not-found-page {
+	max-width: 760px;
+	margin: auto;
+	padding: 48px 24px;
+	background: rgba(34, 34, 34, 0.9);
+	border: 2px solid green;
+	box-shadow: 4px 4px 0 rgba(0, 128, 0, 0.35);
+	text-align: center;
+}
+
+.not-found-code {
+	margin-bottom: 8px;
+	color: #7cfc00;
+	font-size: clamp(5rem, 18vw, 9rem);
+	font-weight: 700;
+	line-height: 1;
+}
+
+.not-found-page h1 {
+	margin: 16px 0;
+	font-size: clamp(1.75rem, 6vw, 3rem);
+}
+
+.not-found-actions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 12px;
+	margin-top: 28px;
+}

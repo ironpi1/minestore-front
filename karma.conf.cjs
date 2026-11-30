@@ -2,6 +2,12 @@ module.exports = function (config) {
     config.set({
     frameworks: ['jasmine'],
     files: [
+        {
+            pattern: 'public/images/**/*',
+            included: false,
+            served: true,
+            watched: false
+        },
         'src/test/setupTests.js',
         'src/test/**/*.spec.jsx',
     ],
@@ -40,6 +46,9 @@ module.exports = function (config) {
         extensions: ['.js', '.jsx'],
         fullySpecified: false,
         },
+    },
+    proxies: {
+        '/images/': '/base/public/images/'
     },
     reporters: ['progress', 'kjhtml', 'coverage'],
     coverageReporter: {
