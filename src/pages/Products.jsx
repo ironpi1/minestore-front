@@ -51,7 +51,7 @@ function Products() {
         <Alert variant="info">No hay productos disponibles.</Alert>
       )}
       {status === 'success' && products.length > 0 && (
-        <Row>
+        <Row className="justify-content-center">
           {products.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}
