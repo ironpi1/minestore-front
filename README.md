@@ -107,7 +107,7 @@ src/
 |---|---|---|
 | Administrador | `admin@minemine.cl` | `password123` |
 | Vendedor | `vendedor@minemine.cl` | `vendedor123` |
-| Cliente | `cliente@minemine.cl` | `<cliente123` |
+| Cliente | `cliente@minemine.cl` | `cliente123` |
 
 ## Despliegue
 
