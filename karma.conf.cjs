@@ -4,7 +4,6 @@ module.exports = function (config) {
     files: [
         'src/test/setupTests.js',
         'src/test/**/*.spec.jsx',
-
     ],
     preprocessors: {
         'src/test/setupTests.js': ['webpack'],
@@ -18,10 +17,16 @@ module.exports = function (config) {
             {
             test: /\.jsx?$/,
             exclude: /node_modules/,
+            resolve: {
+                fullySpecified: false,
+            },
             use: {
                 loader: 'babel-loader',
                 options: {
-                presets: ['@babel/preset-env', '@babel/preset-react'],
+                presets: [
+                    '@babel/preset-env',
+                    ['@babel/preset-react', { runtime: 'automatic' }],
+                ],
                 },
             },
             },
@@ -33,6 +38,7 @@ module.exports = function (config) {
         },
         resolve: {
         extensions: ['.js', '.jsx'],
+        fullySpecified: false,
         },
     },
     reporters: ['progress', 'kjhtml', 'coverage'],
