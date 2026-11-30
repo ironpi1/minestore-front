@@ -17,17 +17,32 @@ import { getApiErrorMessage } from '../utils/errors';
 
 const EMERALD_IMG = 'https://minecraft.wiki/images/Emerald_JE3_BE3.png';
 
+const normalizeOptionName = (value) =>
+  String(value ?? '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .trim();
+
+const findOptionId = (options, nameKey, idKey, matchesName) => {
+  const option = options.find((item) =>
+    matchesName(normalizeOptionName(item[nameKey]))
+  );
+  return option?.[idKey] ?? '';
+};
+
 function Checkout() {
   const { items, totalPrice, clearCart } = useCart();
   const { userId } = useAuth();
   const navigate = useNavigate();
-  const [options, setOptions] = useState({ tipos: [], pagos: [], envios: [] });
+  const [options, setOptions] = useState({ pagos: [], envios: [] });
   const [selected, setSelected] = useState({
     tipoId: '',
     metodoPagoId: '',
     metodoEnvioId: '',
   });
   const [status, setStatus] = useState('idle');
+  const [isLoadingOptions, setIsLoadingOptions] = useState(true);
   const [errorMessage, setErrorMessage] = useState('');
   const [order, setOrder] = useState(null);
 
@@ -38,29 +53,36 @@ function Checkout() {
       api.get(SHIPPING_METHODS_ENDPOINT),
     ])
       .then(([tipos, pagos, envios]) => {
-        setOptions({
-          tipos: tipos.data,
-          pagos: pagos.data,
-          envios: envios.data,
-        });
-        setSelected({
-          tipoId: tipos.data[0]?.id_tipo ?? '',
-          metodoPagoId: pagos.data[0]?.id_metodo_pago ?? '',
-          metodoEnvioId: envios.data[0]?.id_metodo_envio ?? '',
-        });
+        const tipoId = findOptionId(
+          tipos.data,
+          'nombreTipo',
+          'id_tipo',
+          (name) => name === 'venta en linea'
+        );
+        setOptions({ pagos: pagos.data, envios: envios.data });
+        setSelected((current) => ({ ...current, tipoId }));
+
+        const missingOptions = [
+          !tipoId && 'tipo de venta «Venta en linea»',
+          pagos.data.length === 0 && 'métodos de pago',
+          envios.data.length === 0 && 'métodos de envío',
+        ].filter(Boolean);
+
+        if (missingOptions.length > 0) {
+          setStatus('error');
+          setErrorMessage(
+            `No se puede confirmar la compra: faltan en la configuración ${missingOptions.join(', ')}.`
+          );
+        }
       })
       .catch((error) => {
         setStatus('error');
         setErrorMessage(
           getApiErrorMessage(error, 'No se pudieron cargar las opciones de compra.')
         );
-      });
+      })
+      .finally(() => setIsLoadingOptions(false));
   }, []);
-
-  const handleChange = (event) => {
-    const { name, value } = event.target;
-    setSelected((current) => ({ ...current, [name]: value }));
-  };
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -93,6 +115,13 @@ function Checkout() {
         )
       );
     }
+  };
+
+  const handleChange = (event) => {
+    const { name, value } = event.target;
+    setSelected((current) => ({ ...current, [name]: value }));
+    setErrorMessage('');
+    if (status === 'error') setStatus('idle');
   };
 
   if (status === 'success' && order) {
@@ -154,30 +183,15 @@ function Checkout() {
       </Text>
 
       <Form onSubmit={handleSubmit} className="mt-4">
-        <Form.Group className="mb-3" controlId="checkout-tipo">
-          <Form.Label>Tipo de venta</Form.Label>
-          <Form.Select
-            name="tipoId"
-            value={selected.tipoId}
-            onChange={handleChange}
-            required
-          >
-            {options.tipos.map((tipo) => (
-              <option key={tipo.id_tipo} value={tipo.id_tipo}>
-                {tipo.nombreTipo}
-              </option>
-            ))}
-          </Form.Select>
-        </Form.Group>
-
         <Form.Group className="mb-3" controlId="checkout-pago">
-          <Form.Label>Metodo de pago</Form.Label>
+          <Form.Label>Método de pago</Form.Label>
           <Form.Select
             name="metodoPagoId"
             value={selected.metodoPagoId}
             onChange={handleChange}
             required
           >
+            <option value="">Selecciona un método de pago</option>
             {options.pagos.map((metodo) => (
               <option key={metodo.id_metodo_pago} value={metodo.id_metodo_pago}>
                 {metodo.nombreMetodoPago}
@@ -187,13 +201,14 @@ function Checkout() {
         </Form.Group>
 
         <Form.Group className="mb-3" controlId="checkout-envio">
-          <Form.Label>Metodo de envio</Form.Label>
+          <Form.Label>Método de envío</Form.Label>
           <Form.Select
             name="metodoEnvioId"
             value={selected.metodoEnvioId}
             onChange={handleChange}
             required
           >
+            <option value="">Selecciona un método de envío</option>
             {options.envios.map((metodo) => (
               <option key={metodo.id_metodo_envio} value={metodo.id_metodo_envio}>
                 {metodo.nombreMetodoEnvio}
@@ -209,6 +224,7 @@ function Checkout() {
           variant="primary"
           disabled={
             status === 'loading' ||
+            isLoadingOptions ||
             !userId ||
             !selected.tipoId ||
             !selected.metodoPagoId ||
